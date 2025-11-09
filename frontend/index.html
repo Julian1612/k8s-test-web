@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎸 Rock'n'Roll Pantheon – Die Heilige Stätte 🎸</title>
+    <style>
+        /* ... Styling aus dem vorherigen Beispiel (nur die neuen Teile unten) ... */
+        body {
+            font-family: 'Times New Roman', serif;
+            background: linear-gradient(to bottom, #1a1a1a 0%, #333333 100%);
+            color: #e0e0e0;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+        header {
+            background-color: #000;
+            padding: 40px 20px;
+            border-bottom: 5px solid #a00;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+        h1 {
+            font-family: 'Impact', sans-serif;
+            font-size: 4em;
+            color: #ff0000;
+            text-shadow: 3px 3px 5px rgba(0,0,0,0.7);
+            margin: 0;
+            letter-spacing: 2px;
+        }
+        h2 {
+            font-family: 'Georgia', serif;
+            font-size: 2.5em;
+            color: #ffd700; /* Gold */
+            margin-top: 50px;
+            border-bottom: 2px solid #a00;
+            padding-bottom: 15px;
+            display: inline-block;
+        }
+        .intro {
+            max-width: 800px;
+            margin: 40px auto;
+            font-size: 1.3em;
+            color: #cccccc;
+        }
+        .legends-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 50px;
+            padding: 50px 20px;
+        }
+        .legend-card {
+            background-color: rgba(0, 0, 0, 0.7);
+            border: 3px solid #a00;
+            border-radius: 15px;
+            padding: 30px;
+            width: 300px;
+            box-shadow: 0 0 25px rgba(255, 0, 0, 0.5);
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            position: relative;
+            overflow: hidden;
+        }
+        .legend-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 0 35px rgba(255, 0, 0, 0.8), 0 0 15px rgba(255, 215, 0, 0.6);
+        }
+        .legend-card h3 {
+            font-family: 'Impact', sans-serif;
+            font-size: 2.5em;
+            color: #ff0000;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 3px rgba(0,0,0,0.7);
+            letter-spacing: 1px;
+        }
+        .legend-card p {
+            font-size: 1.1em;
+            color: #b0b0b0;
+            margin-bottom: 10px;
+        }
+        .legend-card .quote {
+            font-style: italic;
+            color: #ffd700;
+            margin-top: 20px;
+            border-top: 1px solid rgba(255,215,0,0.3);
+            padding-top: 15px;
+        }
+        .legend-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #ffd700;
+            margin-bottom: 20px;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+        }
+        footer {
+            background-color: #000;
+            padding: 30px 20px;
+            border-top: 5px solid #a00;
+            margin-top: 60px;
+            font-size: 0.9em;
+            color: #888;
+        }
+        .holy-light {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: -20px;
+            bottom: -20px;
+            background: radial-gradient(circle at center, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+            pointer-events: none;
+        }
+        .legend-card:hover .holy-light {
+            opacity: 1;
+        }
+        /* Neue Styling-Elemente für das Formular */
+        .altar-section {
+            max-width: 1200px;
+            margin: 50px auto;
+            display: flex;
+            justify-content: space-around;
+            text-align: left;
+            padding: 20px;
+        }
+        .message-form-container, .latest-tributes {
+            background-color: rgba(0, 0, 0, 0.8);
+            border: 2px solid #a00;
+            padding: 30px;
+            border-radius: 10px;
+            width: 45%;
+        }
+        form label, form select, form textarea, form button {
+            display: block;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+        form select, form textarea {
+            padding: 10px;
+            border: 1px solid #a00;
+            background-color: #333;
+            color: #e0e0e0;
+            border-radius: 5px;
+            box-sizing: border-box;
+            resize: vertical;
+        }
+        .submit-button {
+            background-color: #ff0000;
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.2em;
+            transition: background-color 0.3s;
+        }
+        .submit-button:hover {
+            background-color: #cc0000;
+        }
+        #tributesList {
+            list-style: none;
+            padding: 0;
+        }
+        #tributesList li {
+            border-bottom: 1px dotted #a00;
+            padding: 10px 0;
+        }
+        .timestamp {
+            display: block;
+            font-size: 0.8em;
+            color: #888;
+        }
+        .response-message {
+            text-align: center;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🎸 Rock'n'Roll Pantheon 🎸</h1>
+        <p>Die Heilige Stätte der Legenden</p>
+    </header>
+
+    <main>
+        <section class="intro">
+            <p>Treten Sie ein in die ewigen Hallen, wo die Seelen der Götter des Rock'n'Roll in unsterblicher Harmonie widerhallen. Dies ist ein Ort der Ehrerbietung, ein Schrein für die Titanen, die die Welt mit ihren Riffs, ihrer Rebellion und ihren zeitlosen Hymnen geformt haben.</p>
+        </section>
+
+        <h2>🙏 Das Buch der Verehrung 🙏</h2>
+
+        <section class="altar-section">
+            <div class="message-form-container">
+                <h3>Sende deine Heilige Botschaft an die Unsterblichen</h3>
+                <form id="tributeForm">
+                    <label for="legendSelect">Wähle deinen Gott:</label>
+                    <select id="legendSelect" required>
+                        <option value="Elvis Presley">Elvis Presley</option>
+                        <option value="Jimi Hendrix">Jimi Hendrix</option>
+                        <option value="Freddie Mercury">Freddie Mercury</option>
+                        <option value="Kurt Cobain">Kurt Cobain</option>
+                        <option value="John Lennon">John Lennon</option>
+                        <option value="Bon Scott">Bon Scott</option>
+                    </select>
+                    
+                    <label for="tributeMessage">Deine Ehrerbietung:</label>
+                    <textarea id="tributeMessage" required placeholder="Preise die Götter des Rock'n'Roll..." rows="5"></textarea>
+                    
+                    <button type="submit" class="submit-button">Opfer darbringen</button>
+                    <p id="responseMessage" class="response-message"></p>
+                </form>
+            </div>
+            
+            <div class="latest-tributes">
+                <h3>Jüngste Ehrerbietungen</h3>
+                <ul id="tributesList">
+                    <li>Lade die neuesten Tributes...</li>
+                </ul>
+            </div>
+        </section>
+        
+        <section class="legends-container">
+            </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Rock'n'Roll Pantheon. Eine Hommage an die Unsterblichen. Mit Demut und Respekt.</p>
+    </footer>
+
+    <script>
+        // Setze die Backend API URL
+        // 'rock-api' ist der Kubernetes Service Name, den wir im Helm Chart definieren
+        const API_URL = 'http://rock-api:5000'; 
+
+        document.getElementById('tributeForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const legend = document.getElementById('legendSelect').value;
+            const message = document.getElementById('tributeMessage').value;
+            const responseMsgElement = document.getElementById('responseMessage');
+
+            responseMsgElement.textContent = 'Sende Opferung...';
+            responseMsgElement.style.color = '#ffd700';
+
+            try {
+                const response = await fetch(`${API_URL}/messages`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ legend: legend, message: message }),
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    responseMsgElement.textContent = data.message || "Opferung erfolgreich!";
+                    responseMsgElement.style.color = '#00ff00';
+                    document.getElementById('tributeMessage').value = ''; // Formular leeren
+                    loadTributes(); // Nachrichten neu laden
+                } else {
+                    responseMsgElement.textContent = data.error || "Fehler beim Senden der Opferung.";
+                    responseMsgElement.style.color = '#ff0000';
+                }
+            } catch (error) {
+                responseMsgElement.textContent = 'Verbindungsfehler zur API. Ist der Backend-Pod bereit?';
+                responseMsgElement.style.color = '#ff0000';
+                console.error('Fetch error:', error);
+            }
+        });
+
+        async function loadTributes() {
+            const list = document.getElementById('tributesList');
+            list.innerHTML = '<li>Lade...</li>';
+
+            try {
+                const response = await fetch(`${API_URL}/messages`);
+                if (!response.ok) throw new Error('API down');
+                
+                const messages = await response.json();
+                
+                list.innerHTML = '';
+                if (messages.length === 0 || messages.error) {
+                    list.innerHTML = '<li>Noch keine Ehrerbietungen empfangen. Sei der Erste!</li>';
+                    return;
+                }
+
+                messages.forEach(msg => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `<strong>${msg.legend}</strong>: ${msg.message} <span class="timestamp">(${msg.timestamp})</span>`;
+                    list.appendChild(li);
+                });
+
+            } catch (error) {
+                list.innerHTML = '<li>Die Verbindung zum Buch der Verehrung (API) konnte nicht hergestellt werden.</li>';
+            }
+        }
+
+        // Lade die Tributes beim Laden der Seite
+        window.onload = loadTributes;
+    </script>
+</body>
+</html>
